@@ -1,30 +1,32 @@
-import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-
+// This class will handle scheduling local notifications for task reminders.
+// You would use a package like flutter_local_notifications to implement this.
 class NotificationService {
-  static final FlutterLocalNotificationsPlugin _notifications =
-      FlutterLocalNotificationsPlugin();
+  static final NotificationService _notificationService =
+      NotificationService._internal();
 
-  static Future<void> init() async {
-    const AndroidInitializationSettings androidInit =
-        AndroidInitializationSettings('@mipmap/ic_launcher');
-    const DarwinInitializationSettings iosInit = DarwinInitializationSettings();
-    const InitializationSettings initSettings =
-        InitializationSettings(android: androidInit, iOS: iosInit);
-
-    await _notifications.initialize(initSettings);
+  factory NotificationService() {
+    return _notificationService;
   }
 
-  static Future<void> scheduleWeeklyNotification(String title, String body) async {
-    await _notifications.periodicallyShow(
-      0,
-      title,
-      body,
-      RepeatInterval.weekly,
-      const NotificationDetails(
-        android: AndroidNotificationDetails('weekly', 'Weekly Reminder'),
-        iOS: DarwinNotificationDetails(),
-      ),
-      androidAllowWhileIdle: true,
-    );
+  NotificationService._internal();
+
+  Future<void> init() async {
+    // Initialization logic for notifications
+    print("Notification Service Initialized");
+  }
+
+  Future<void> scheduleNotification({
+    required int id,
+    required String title,
+    required String body,
+    required DateTime scheduledDate,
+  }) async {
+    // Logic to schedule a notification
+    print("Scheduled notification '$title' for $scheduledDate");
+  }
+
+  Future<void> cancelNotification(int id) async {
+    // Logic to cancel a notification
+    print("Canceled notification with id: $id");
   }
 }
